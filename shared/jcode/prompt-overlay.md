@@ -5,7 +5,7 @@
 > exists to carry the effort table into jcode sessions. **The vault file is
 > canonical — edit tiers there, then re-mirror here.** `AIOS/Systems/aios-check.sh`
 > reports this file missing.
-> Mirrored 2026-09-06 from the vault copy.
+> Mirrored 2026-10-29 from the vault copy.
 
 **The one place model names live.** Layer-neutral infra: pure model routing, no
 creator/professional/work identity content — so it is safe to load into *every*
@@ -26,8 +26,8 @@ the work layer, of which there may be more than one.
 
 **Default is set once, globally.** `~/.claude/settings.json` carries `"model": "opus[1m]"`
 (latest Opus, 1M-context variant) and `"effortLevel": "high"`. No repo `.claude/settings.json`
-pins a model — they all inherit. Effort is the per-dispatch
-decision off this table; the model never changes.
+pins a model — they all inherit. Downgrades to Sonnet/Haiku and the effort level are
+per-dispatch decisions off this table, not per-repo config.
 
 Bindings: `.claude/agents/*.md` frontmatter carries `model:` + `effort:` per this table
 (family aliases `opus`/`sonnet`/`haiku` resolve to the latest of that family); portable

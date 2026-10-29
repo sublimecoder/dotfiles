@@ -5,7 +5,7 @@
 > exists to carry the effort table into jcode's swarm/subagent dispatches. **The
 > vault file is canonical — edit tiers there, then re-mirror here.**
 > `AIOS/Systems/aios-check.sh` reports this file missing.
-> Mirrored 2026-09-06 from the vault copy.
+> Mirrored 2026-10-29 from the vault copy.
 
 **The one place model names live.** Layer-neutral infra: pure model routing, no
 creator/professional/work identity content — so it is safe to load into *every*
@@ -17,7 +17,7 @@ it means any organization in the work layer, of which there may be more than one
 | **Default — everything not routed elsewhere** | high | **Opus 5.5** | `claude-opus-5-5` |
 | Hardest judgment calls: irreversible, published, security- or money-critical, cross-layer | high (xhigh only where measured) | **Fable 5.2** | `claude-fable-5-2` |
 | Mid-weight drafting / analysis / bulk edits in a subagent | medium | Sonnet 5.5 | `claude-sonnet-5-5` |
-| Mechanical scans, greps, per-item grunt work | low | Haiku 5.5 | `claude-haiku-5-5` |
+| Mechanical scans, greps, per-item grunt work | low (medium for agents that write notes: ingest-worker, flag-sweeper) | Haiku 5.5 | `claude-haiku-5-5` |
 
 *Effort* = reasoning-effort dial (low/medium/high/xhigh/max) to set per dispatch.
 

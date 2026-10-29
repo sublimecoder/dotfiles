@@ -17,8 +17,8 @@ fi
 parts=()
 dim() { printf '\033[37m%s\033[0m' "$1"; }
 
-# Model — red when the main loop drifted off the effort-table default (Opus 5).
-# Fable is an xhigh escalation, not a default; Sonnet/Haiku belong in subagents.
+# Model — red when the main loop drifted off the effort-table default (Opus 5.5).
+# Never Fable (effort table 2026-10-28); Sonnet/Haiku belong in subagents, not the main loop.
 if [ -n "$model" ]; then
   case "$model" in
     Opus*) parts+=("$(printf '\033[1m%s\033[0m' "$model")") ;;
