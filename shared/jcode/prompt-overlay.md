@@ -16,13 +16,13 @@ the work layer, of which there may be more than one.
 | Task type | Effort | Model | ID |
 |---|---|---|---|
 | **Default — everything not routed elsewhere** | high | **Opus 5.5** | `claude-opus-5-5` |
-| Hardest judgment calls: irreversible, published, security- or money-critical, cross-layer | xhigh | Opus 5.5 | `claude-opus-5-5` |
-| Mid-weight drafting / analysis / bulk edits in a subagent | medium | Opus 5.5 | `claude-opus-5-5` |
-| Mechanical scans, greps, per-item grunt work | low | Opus 5.5 | `claude-opus-5-5` |
+| Hardest judgment calls: irreversible, published, security- or money-critical, cross-layer | high (xhigh only where measured) | **Fable 5.2** | `claude-fable-5-2` |
+| Mid-weight drafting / analysis / bulk edits in a subagent | medium | Sonnet 5.5 | `claude-sonnet-5-5` |
+| Mechanical scans, greps, per-item grunt work | low (medium for agents that write notes: ingest-worker, flag-sweeper) | Haiku 5.5 | `claude-haiku-5-5` |
 
 *Effort* = reasoning-effort dial (low/medium/high/xhigh/max) to set per Agent/Workflow dispatch.
 
-**Opus only (2026-10-28).** Every row runs Opus 5.5 — never route to Fable, Sonnet or Haiku, not for escalation, cost or speed. Need it faster? Lower the *effort*, not the model.
+**Opus plans, Sonnet/Haiku execute, Fable 5.2 reviews the top-risk work (2026-11-09).** Opus 5.5 is the default. Fable 5.2 takes only the top row: final whole-branch reviews, pre-publish fact-check and editorial gates, expert review of products for sale. Never the main loop, never execution. Execution of a settled step goes to the lowest tier that can do it correctly: Haiku for mechanical work, Sonnet for bounded drafting/edits/analysis. Pass `model:` explicitly on every dispatch. Downgrade because the step needs less reasoning, not because it is faster.
 
 **Default is set once, globally.** `~/.claude/settings.json` carries `"model": "opus[1m]"`
 (latest Opus, 1M-context variant) and `"effortLevel": "high"`. No repo `.claude/settings.json`

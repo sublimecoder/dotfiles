@@ -232,5 +232,17 @@ PATH="$A/bin:$PATH" HOME="$A/home" OMARCHY_PROVISION_MANIFESTS="$A/m" \
 chk "provision apply: every line runs past a prompting command" "3" "$(wc -l < "$A/calls" 2>/dev/null | tr -d ' ')"
 chk "provision apply: exits non-zero when items stay missing"  "1" "$rc"
 
+# --- omarchy-provision --only plugin,bar: what install.sh runs --------------------
+# Must touch no other kind, add the absent plugin, and fast-forward the present git
+# one (a re-run of install.sh keeps plugins current, not just present).
+mkdir -p "$P/home/.config/omarchy/plugins/have.plugin/.git"; rm -f "$P/omarchy-calls"
+out=$(PATH="$P/bin:$PATH" HOME="$P/home" OMARCHY_PROVISION_MANIFESTS="$P/m" \
+  bash "$HERE/linux/bin/omarchy-provision" --only plugin,bar --host nohost </dev/null 2>&1)
+calls="$(cat "$P/omarchy-calls" 2>/dev/null)"
+chk "provision --only: adds the absent plugin"      "1" "$(printf '%s\n' "$calls" | grep -c '^plugin add https://example.invalid/need.git --yes$')"
+chk "provision --only: updates the present plugin"  "1" "$(printf '%s\n' "$calls" | grep -c '^plugin update have.plugin --yes$')"
+chk "provision --only: runs no other kind"          "0" "$(printf '%s\n' "$calls" | grep -cvE '^plugin |^bar ')"
+chk "provision --only: re-check stays filtered"     "1" "$(printf '%s' "$out" | grep -c 'nohost: 2 missing')"
+
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

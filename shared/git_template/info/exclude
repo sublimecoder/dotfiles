@@ -51,3 +51,4 @@ priv/static/fonts/.impeccable/config.local.json
 .playwright-mcp/.impeccable/hook.pending.json
 .playwright-mcp/.impeccable/config.local.json
 # impeccable-hook-ignore-end .playwright-mcp
+.superpowers/

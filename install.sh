@@ -150,10 +150,15 @@ if [ "$OS_DIR" = "linux" ] && [ -x linux/bin/setup-printers.sh ]; then
   fi
 fi
 
-# REPORT ONLY, same stance again: the Omarchy layer (packages, installers, shell
-# plugins, bar, web apps, services) is applied by omarchy-provision, which calls
-# sudo. This only counts what it would do. Restic is `sudo restic-setup`.
+# Omarchy shell plugins and their bar placement are user-local (~/.config/omarchy,
+# no sudo) -- same category as mise below -- so they are applied here: missing
+# manifest plugins are added and enabled, present ones fast-forwarded.
+# Everything else in the Omarchy layer (packages, installers, web apps, services)
+# stays REPORT ONLY, same stance again: omarchy-provision applies it and calls
+# sudo; this only counts what it would do. Restic is `sudo restic-setup`.
 if [ "$OS_DIR" = "linux" ] && [ "${DOTFILES_OFFLINE:-0}" != 1 ] && command -v omarchy >/dev/null; then
+  "$DOTFILES_DIR/linux/bin/omarchy-provision" --only plugin,bar \
+    || echo "omarchy plugin setup incomplete -- re-run: $DOTFILES_DIR/linux/bin/omarchy-provision --only plugin,bar"
   if ! out="$("$DOTFILES_DIR/linux/bin/omarchy-provision" --check 2>&1)"; then
     echo
     printf '%s\n' "$out" | tail -1

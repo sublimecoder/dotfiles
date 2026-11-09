@@ -7,21 +7,25 @@
 #   omarchy-provision            apply what is missing (asks for sudo as needed)
 #   omarchy-provision --check    change nothing; list what is missing, exit 1 if any
 #   omarchy-provision --host X   use hosts/X.manifest instead of $(hostname)
+#   omarchy-provision --only K,K only manifest lines of these kinds (install.sh: plugin,bar)
 #
 # Separate from install.sh on purpose: install.sh never installs system packages
 # unasked and only names this script. Every step is idempotent: a present item is
-# skipped, so a re-run after a failure picks up where it stopped.
+# skipped (a present git plugin is fast-forwarded instead), so a re-run after a
+# failure picks up where it stopped.
 set -uo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../.." && pwd)"
 MAN_DIR="${OMARCHY_PROVISION_MANIFESTS:-$DOTFILES_DIR/linux/omarchy}"
 CHECK=0
 HOST="$(hostname)"
+ONLY=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --check) CHECK=1 ;;
     --host) HOST="$2"; shift ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    --only) ONLY="$2"; shift ;;
+    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
   shift
@@ -39,7 +43,10 @@ missing() { MISSING=$((MISSING+1)); echo "  missing  $*"; }
 has_pkg() { pacman -Qq "$1" >/dev/null 2>&1; }
 on_bar() { jq -e --arg id "$1" '[.bar.layout[][]?.id] | index($id) != null' "$SHELL_JSON" >/dev/null 2>&1; }
 
-entries() { for m in "${MANIFESTS[@]}"; do grep -vE '^[[:space:]]*(#|$)' "$m"; done; }
+entries() {
+  for m in "${MANIFESTS[@]}"; do grep -vE '^[[:space:]]*(#|$)' "$m"; done |
+    if [ -n "$ONLY" ]; then grep -E "^(${ONLY//,/|})[[:space:]]" || true; else cat; fi
+}
 
 # Packages first and batched: one pacman transaction instead of one per line.
 pkgs=(); aurs=()
@@ -76,7 +83,12 @@ while read -r kind rest <&3; do
       ;;
     plugin)
       read -r id url <<<"$rest"
-      [ -d "$HOME/.config/omarchy/plugins/$id" ] && continue
+      dir="$HOME/.config/omarchy/plugins/$id"
+      if [ -d "$dir" ]; then
+        # Present: keep it current. Only git checkouts have an origin to pull from.
+        [ "$CHECK" -eq 0 ] && [ -d "$dir/.git" ] && { omarchy plugin update "$id" --yes || echo "  FAILED update plugin $id"; }
+        continue
+      fi
       missing "plugin $id"
       [ "$CHECK" -eq 0 ] && omarchy plugin add "$url" --yes
       ;;
@@ -168,4 +180,4 @@ fi
 # A step can fail without stopping the run, so the verdict comes from a fresh
 # check, never from having reached the end.
 echo "$HOST: applied $MISSING item(s). Re-checking:"
-exec "$0" --check --host "$HOST"
+exec "$0" --check --host "$HOST" ${ONLY:+--only "$ONLY"}
