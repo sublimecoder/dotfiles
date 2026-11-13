@@ -74,6 +74,12 @@ fi
 # bun
 export BUN_INSTALL="$HOME/.bun"
 _path_prepend "$BUN_INSTALL/bin"
+
+# flyctl (fly.io/install.sh puts it in ~/.fly on macOS and Linux alike)
+if [ -d "$HOME/.fly/bin" ]; then
+  export FLYCTL_INSTALL="$HOME/.fly"
+  _path_prepend "$FLYCTL_INSTALL/bin"
+fi
 unset -f _path_prepend
 [ -s "$BUN_INSTALL/_bun" ] && . "$BUN_INSTALL/_bun"
 
