@@ -8,27 +8,23 @@
 # into it -- does not apply: `mise use -g` writes a tool list and nothing else,
 # so a write-through symlink is the feature here, not the leak.
 [tools]
-claude = "latest"
-codex = "latest"
 # Pinned, not "latest": a rebuilt machine must compile the same versions. Keep
 # elixir's -otp-NN suffix matching erlang's major. Bump both with `mise use -g`.
-elixir = "latest"
-erlang = "latest"
-gh = "latest"
-node = "latest"
+elixir = "1.20.4-otp-29"
+erlang = "29.1.1"
 ruby = "latest"
 uv = "latest"
 # rtk: the Claude hook in claude/settings.base.json and ~/.claude/RTK.md both
 # assume it. No Arch/AUR package exists, but upstream ships a linux-gnu
 # aarch64 build. Linux only: the Mac gets it from macos/Brewfile.
 "github:rtk-ai/rtk" = { version = "latest", os = ["linux"] }
+node = "26.13.1"
 
 [settings]
 minimum_release_age = "1h"
 idiomatic_version_file_enable_tools = ["ruby"]
 
 [settings.upgrade]
-auto_prune = false
 
 [settings.ruby]
 compile = false
