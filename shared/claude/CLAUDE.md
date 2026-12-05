@@ -7,6 +7,7 @@ Canonical in the AIOS vault (`~/code/aios-vault/AIOS/Systems/`), layer-neutral, 
 @~/code/aios-vault/AIOS/Systems/reasoning-doctrine.md
 @~/code/aios-vault/AIOS/Systems/ponytail-amendment.md
 @~/code/aios-vault/AIOS/Systems/plan-recon-amendment.md
+@~/code/aios-vault/AIOS/Systems/ask-protocol.md
 @~/code/aios-vault/AIOS/Systems/tmp-is-ram.md
 
 ## AIOS brain vault
