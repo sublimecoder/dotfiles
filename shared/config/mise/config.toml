@@ -10,8 +10,8 @@
 [tools]
 # Pinned, not "latest": a rebuilt machine must compile the same versions. Keep
 # elixir's -otp-NN suffix matching erlang's major. Bump both with `mise use -g`.
-elixir = "1.20.4-otp-29"
-erlang = "29.1.1"
+elixir = "1.20.5-otp-29"
+erlang = "29.2"
 ruby = "latest"
 uv = "latest"
 # rtk: the Claude hook in claude/settings.base.json and ~/.claude/RTK.md both
@@ -19,6 +19,8 @@ uv = "latest"
 # aarch64 build. Linux only: the Mac gets it from macos/Brewfile.
 "github:rtk-ai/rtk" = { version = "latest", os = ["linux"] }
 node = "26.13.1"
+claude = "latest"
+gh = "latest"
 
 [settings]
 minimum_release_age = "1h"
